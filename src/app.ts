@@ -35,12 +35,30 @@ import {
 
 const app = express();
 
+<<<<<<< HEAD
 app.use(
   cors({
     origin: 'https://bariko0.netlify.app',
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+=======
+// ---------- CORS (الفرونت إند على نطاق مختلف - Netlify) ----------
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:3000")
+  .split(",")
+  .map((o) => o.trim());
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("غير مسموح بهذا المصدر (CORS)"));
+      }
+    },
+    credentials: true,
+>>>>>>> 233190a464721c4783dacd2e4bb272ccd94da2ce
   })
 );
 app.use(express.json({ limit: "15mb" })); // لاستيعاب صور/فيديو Base64
